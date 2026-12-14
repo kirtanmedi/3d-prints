@@ -28,6 +28,7 @@ Each script writes its STLs to the matching `stl-files/<item>/` folder.
 | [`hair-dryer-wall-mount`](stl-files/hair-dryer-wall-mount) | Wall cradle for a hair dryer, mounted with adhesive strips. | `hair_dryer_wall_mount.stl`, fit test |
 | [`macbook-camera-clip`](stl-files/macbook-camera-clip) | Clip-on camera cover for the 16" MacBook Pro (notch models). **Remove before closing the lid.** | 4.5, 5.0 and 5.5 mm lid sizes |
 | [`mx-keys-stand`](stl-files/mx-keys-stand) | Pair of low-angle (+4°) risers for the Logitech MX Keys. | `mx_keys_stand.stl` |
+| [`rubiks-cube-mountain-stand`](stl-files/rubiks-cube-mountain-stand) | Small low-poly mountain (about 53 mm across, 42 mm tall) for a desk; a Rubik's cube balances on its corner on the summit. Fits any cube size. | `rubiks_cube_mountain_stand.stl` |
 | [`whoop-charger-dock`](stl-files/whoop-charger-dock) | Desk-edge clip with an angled rail that the WHOOP 5.0 / MG charger puck slides onto while it charges. | dock, rail fit test, clip fit test |
 
 ### Other models
@@ -42,6 +43,7 @@ These were made elsewhere and have no generator script here.
 | [`duck`](stl-files/duck) | `duck.stl` |
 | [`mini-angled-stand`](stl-files/mini-angled-stand) | `mini_angled_stand.stl` |
 | [`name-tag`](stl-files/name-tag) | `name_tag.stl`, `name_tag_keychain.stl` |
+| [`plane-stand`](stl-files/plane-stand) | `plane_stand.stl` |
 | [`print-bed-scraper`](stl-files/print-bed-scraper) | `print_bed_scraper.stl` |
 | [`printer-test`](stl-files/printer-test) | `all_in_one_printer_test.stl` |
 
