@@ -22,7 +22,7 @@ Each script writes its STLs to the matching `stl-files/<item>/` folder.
 | Item | What it is | Files |
 |---|---|---|
 | [`apple-tv-remote-holder`](stl-files/apple-tv-remote-holder) | Hidden channel that sticks under a coffee table; the Siri Remote (2021+) slides in and out like a drawer. | `apple_tv_remote_holder.stl` |
-| [`cfa-sauce-dispenser`](stl-files/cfa-sauce-dispenser) | Tower that holds 6 Chick-fil-A sauce cups and hands them out one at a time from the bottom. | `cfa_sauce_dispenser.stl`, fit test |
+| [`cfa-sauce-dispenser`](stl-files/cfa-sauce-dispenser) | Tower that holds 6 Chick-fil-A sauce cups and hands them out one at a time. A ramp slides the bottom cup forward so it sticks out, ready to grab. | `cfa_sauce_dispenser.stl`, `cfa_sauce_dispenser_lid.stl`, fit test |
 | [`couch-cup-holder`](stl-files/couch-cup-holder) | Saddle that sits over a couch armrest with a ring for a 12 oz can. | `couch_cup_holder.stl`, fit test |
 | [`filament-rack`](stl-files/filament-rack) | Modular rack for 1 kg filament spools; modules butt together into one row. | 1-slot and 2-slot modules |
 | [`hair-dryer-wall-mount`](stl-files/hair-dryer-wall-mount) | Wall cradle for a hair dryer, mounted with adhesive strips. | `hair_dryer_wall_mount.stl`, fit test |

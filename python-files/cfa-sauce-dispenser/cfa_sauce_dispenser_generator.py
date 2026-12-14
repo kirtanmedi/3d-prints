@@ -3,16 +3,18 @@
 Stacking dispenser for 6 Chick-fil-A sauce cups, handed out one at a time.
 
 Sauce cups stack upright in a tube, each sitting on the lid of the one below.
-At the bottom, a front opening is just taller than one cup: pull the bottom cup
-out the front (or push it out through the finger slot at the back), and the
-rest of the stack drops down by one. The wall above the opening holds back the
-second cup while the first one comes out. A window up the front shows which
-sauces are left. The foot runs out in front, flush with the floor, so a cup
-lands on it as it slides out. Load new cups from the open top.
+The bottom cup always sticks out of the front, ready to grab: when a cup drops
+into the bottom slot, its back edge lands on a 45 degree ramp and slides down it,
+forward and out through the front opening. Pull it out, and the next cup drops
+and slides forward the same way. The front opening is tall enough for a cup
+sliding down the ramp, and the wall above it still catches the second cup's lid
+(HOLD mm of overlap), so only one cup comes out at a time. A window up the front shows which
+sauces are left, and the foot runs out in front, flush with the floor, so the
+bottom cup rests on it. Load cups from the top; a slip-on lid covers it.
 
 Front view:                      Side view (front on the left):
 
-      __________                        __________
+      __________                        __________   <- lid slips over the top
      |  ______  |                      |          |
      | |      | |  <- window           |  cups    |
      | |      | |                      |  stack   |
@@ -20,9 +22,9 @@ Front view:                      Side view (front on the left):
      | |______| |                      |          |
      |          |                      |__        |
      |   ____   |  <- holds cup 2         |       |
-     |  |    |  |                         |  ___  | <- finger slot
-     |__|cup1|__|  <- open front       __|_|___|_|
-   |________________|  <- foot        |__________|
+     |  |    |  |                  _______|___   /|
+     |__|cup1|__|  <- open front  |   cup 1   | / |  <- 45 degree ramp
+   |________________|  <- foot    |___________|/__|
 
 The cup size (CUP_L x CUP_W at the lid, CUP_H tall) was measured with a tape
 measure from a Garden Herb Ranch cup. Print the fit test (the bottom of the
@@ -31,6 +33,7 @@ slides out before printing the whole tower.
 
 Writes to stl-files/cfa-sauce-dispenser/:
   cfa_sauce_dispenser.stl           the dispenser, standing upright, no supports
+  cfa_sauce_dispenser_lid.stl       slip-on lid, upside down, no supports
   cfa_sauce_dispenser_fit_test.stl  the bottom section only, to test with a cup
 
 Needs: pip install manifold3d numpy
@@ -52,14 +55,19 @@ CLEAR     = 1.25    # gap around the cup on each side
 WALL      = 2.4     # tube wall thickness
 FLOOR     = 3.0     # floor thickness (also the foot thickness)
 HEADROOM  = 10.0    # extra height above the top cup
-OPEN_GAP  = 2.0     # how much taller the front opening is than one cup
-PUSH_W    = 30.0    # finger slot at the back: width
-PUSH_H    = 16.0    #                          height
+OPEN_GAP  = 1.5     # extra height in the front opening, above what a sliding cup needs
+RAMP      = 14.5    # size of the 45 degree ramp at the back of the bottom slot.
+                    # The bottom cup moves forward by RAMP - CLEAR. Bigger sticks out
+                    # more, but leaves less wall to hold back the second cup (HOLD).
 WINDOW_W  = 16.0    # width of the viewing window up the front
 FOOT_SIDE = 5.0     # how far the foot sticks out at the sides and back
-FOOT_FRONT = 12.0   # how far the foot sticks out at the front (cups land here)
+FOOT_FRONT = 18.0   # how far the foot sticks out at the front (the bottom cup rests here)
 EDGE      = 1.2     # outer edge rounding
 CHAMFER   = 0.8     # chamfer on the edges of the openings
+LID_CLEAR = 0.3     # gap between the lid and the tube on each side
+LID_WALL  = 2.0     # lid skirt thickness
+LID_TOP   = 2.4     # lid top thickness
+LID_SKIRT = 8.0     # how far the lid slips down over the tube
 OUT_DIR   = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                           "..", "..", "stl-files", "cfa-sauce-dispenser"))
 SEG = 64
@@ -70,7 +78,13 @@ IN_W = CUP_W + 2 * CLEAR
 OUT_L = IN_L + 2 * WALL
 OUT_W = IN_W + 2 * WALL
 HEIGHT = FLOOR + COUNT * CUP_H + HEADROOM
-OPEN_TOP = FLOOR + CUP_H + OPEN_GAP           # top of the front opening
+SHIFT = RAMP - CLEAR                          # how far the bottom cup slides forward
+# The opening must clear a cup's top while it slides down the ramp...
+OPEN_TOP = FLOOR + CUP_H + SHIFT + OPEN_GAP
+# ...and what's left of the wall above it holds back the second cup's lid.
+HOLD = FLOOR + 2 * CUP_H - OPEN_TOP
+assert HOLD >= 4.0, f"only {HOLD:.1f} mm of wall holds back the second cup; lower RAMP"
+assert RAMP < CUP_H - 2, "the ramp must stay below the second cup"
 
 
 def arc(cx, cy, r, a0, a1, steps=12):
@@ -115,6 +129,13 @@ def slot_shape(w, z0, z1):
     return CrossSection([arc(0, z0 + r, r, 180, 360) + arc(0, z1 - r, r, 0, 180)])
 
 
+def yz_prism(pts_yz, x0, x1):
+    """Extrude a polygon drawn in (y, z) along X, from x0 to x1."""
+    m = CrossSection([pts_yz]).extrude(x1 - x0)        # (y, z, x)
+    swap = np.array([[0, 0, 1, x0], [1, 0, 0, 0], [0, 1, 0, 0]], dtype=float)
+    return m.transform(swap)
+
+
 def wall_cut(shape, y_out, y_in, inner_chamfer=True):
     """Cut a hole through a wall between y_out and y_in, chamfering its faces.
 
@@ -152,17 +173,38 @@ def build():
 
     above_floor = Manifold.cube([OUT_L + 40, OUT_W + 40, HEIGHT], True).translate(
         [0, 0, FLOOR + HEIGHT / 2])
-    # front opening: one cup tall, full width, so the bottom cup slides out
+    # front opening: full width, tall enough for a cup sliding down the ramp
     # (cut back past the tube's rounded inside corners, so no lip catches the cup)
     front = opening_shape(-IN_L / 2 - 0.01, IN_L / 2 + 0.01, FLOOR - 2, OPEN_TOP, 5.0)
     part -= wall_cut(front, -OUT_W / 2, -IN_W / 2 + CUP_R, inner_chamfer=False) ^ above_floor
-    # finger slot at the back, to push the bottom cup out
-    back = opening_shape(-PUSH_W / 2, PUSH_W / 2, FLOOR - 2, FLOOR + PUSH_H, 6.0)
-    part -= wall_cut(back, OUT_W / 2, IN_W / 2) ^ above_floor
+    # 45 degree ramp at the back of the bottom slot: a dropping cup lands on it
+    # and slides forward, so the bottom cup always sticks out of the front
+    yb = IN_W / 2
+    ramp = yz_prism([(yb + 1.0, FLOOR - 0.5), (yb + 1.0, FLOOR + RAMP + 1.0),
+                     (yb, FLOOR + RAMP), (yb - RAMP, FLOOR), (yb - RAMP, FLOOR - 0.5)],
+                    -IN_L / 2 - 1.0, IN_L / 2 + 1.0)
+    part += ramp
     # viewing window up the front
     win = slot_shape(WINDOW_W, OPEN_TOP + 10.0, HEIGHT - 10.0)
     part -= wall_cut(win, -OUT_W / 2, -IN_W / 2)
     return part
+
+
+def build_lid():
+    """Cap that slips over the top of the tube. Modeled upside down, ready to print."""
+    c = LID_CLEAR
+    r_in = CUP_R + WALL + c
+    r_out = r_in + LID_WALL
+    h = LID_TOP + LID_SKIRT
+    cap = rounded_slab(-OUT_L / 2 - c - LID_WALL, OUT_L / 2 + c + LID_WALL,
+                       -OUT_W / 2 - c - LID_WALL, OUT_W / 2 + c + LID_WALL,
+                       h, r_out, EDGE, 0.8)
+    pocket = rounded_rect(OUT_L + 2 * c, OUT_W + 2 * c, r_in)
+    mouth = pocket.offset(0.6, JoinType.Round, 2.0, SEG)     # lead-in at the rim
+    cap -= pocket.extrude(LID_SKIRT + 1).translate([0, 0, LID_TOP])
+    cap -= Manifold.batch_hull([pocket.extrude(0.01).translate([0, 0, h - 0.6]),
+                                mouth.extrude(0.01).translate([0, 0, h + 0.01])])
+    return cap
 
 
 def build_fit_test():
@@ -196,6 +238,7 @@ def report(name, m):
 if __name__ == "__main__":
     os.makedirs(OUT_DIR, exist_ok=True)
     for name, part in (("cfa_sauce_dispenser.stl", build()),
+                       ("cfa_sauce_dispenser_lid.stl", build_lid()),
                        ("cfa_sauce_dispenser_fit_test.stl", build_fit_test())):
         write_stl(os.path.join(OUT_DIR, name), part, "Sauce cup dispenser")
         report(name, part)
