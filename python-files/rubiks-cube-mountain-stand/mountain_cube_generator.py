@@ -12,7 +12,7 @@ at the bottom apex prevents rounded speedcube corners from rocking.
 Every non-base face slopes upward (0.0 deg downward overhang), so it prints upright on
 its flat Z = 0 base with zero supports.
 
-Writes to stl-files/mountain-cube/:
+Writes to stl-files/rubiks-cube-mountain-stand/:
   mountain_cube.stl   upright, ready to print, no supports
 
 Pure Python 3 standard library (no external dependencies).
@@ -30,7 +30,7 @@ BASE_RX = 24.0     # nominal half-width of mountain base (X)
 BASE_RY = 21.0     # nominal half-depth of mountain base (Y)
 OUT_DIR = os.path.normpath(
     os.path.join(os.path.dirname(os.path.abspath(__file__)),
-                 "..", "..", "stl-files", "mountain-cube")
+                 "..", "..", "stl-files", "rubiks-cube-mountain-stand")
 )
 OUT_FILE = "mountain_cube.stl"
 # -------------------------------------------------
