@@ -28,7 +28,7 @@ Each script writes its STLs to the matching `stl-files/<item>/` folder.
 | [`hair-dryer-wall-mount`](stl-files/hair-dryer-wall-mount) | Wall cradle for a hair dryer, mounted with adhesive strips. | `hair_dryer_wall_mount.stl`, fit test |
 | [`macbook-camera-clip`](stl-files/macbook-camera-clip) | Clip-on camera cover for the 16" MacBook Pro (notch models). **Remove before closing the lid.** | 4.5, 5.0 and 5.5 mm lid sizes |
 | [`mx-keys-stand`](stl-files/mx-keys-stand) | Pair of low-angle (+4°) risers for the Logitech MX Keys. | `mx_keys_stand.stl` |
-| [`rubiks-cube-mountain-stand`](stl-files/rubiks-cube-mountain-stand) | Small low-poly mountain (about 53 mm across, 42 mm tall) for a desk; a Rubik's cube balances on its corner on the summit. Fits any cube size. | `rubiks_cube_mountain_stand.stl` |
+| [`rubiks-cube-mountain-stand`](stl-files/rubiks-cube-mountain-stand) | Compact low-poly mountain (`51.3 × 45.0 mm` base, `36.6 mm` tall) with a 3-wall corner cradle inside a single corner cubie (`16.3 mm` max reach) for a standard 57 mm 3×3 Rubik's cube. | `rubiks_cube_mountain_stand.stl` |
 | [`whoop-charger-dock`](stl-files/whoop-charger-dock) | Desk-edge clip with an angled rail that the WHOOP 5.0 / MG charger puck slides onto while it charges. | dock, rail fit test, clip fit test |
 
 ### Other models
@@ -51,7 +51,7 @@ The headset stand STLs are large (73–95 MB each).
 
 ## Regenerating a model
 
-Needs Python 3. Every script except `mx-keys-stand` uses
+Needs Python 3. Every script except `mx-keys-stand` and `rubiks-cube-mountain-stand` uses
 [manifold3d](https://github.com/elalish/manifold) and NumPy:
 
 ```sh
