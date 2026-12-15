@@ -19,7 +19,7 @@ Front view (looking along the row):          Side view (row runs left to right):
    |_________/      \_________|
 
 The spool sits on both rails at 4 points (2 flanges x 2 rails), and the fins keep
-it from tipping sideways. 10 spools = 5 two-slot modules, about 80 cm long in one
+it from tipping sideways. 10 spools = 5 two-slot modules, about 77 cm long in one
 row, or two rows of 5.
 
 Inland lists its 1 kg spools at about 224 x 71 mm with a 50.8 mm hub, but the
@@ -46,7 +46,7 @@ from manifold3d import CrossSection, Manifold
 # x runs along the row (the spool axis), y across, z up.
 SPOOL_W   = 68.6    # spool width across the flanges (measured: 2.7 in)
 SPOOL_D   = 224.0   # spool diameter, only used for the clearance check
-CLEAR     = 5.0     # extra room per slot, so spools drop in and lift out easily
+CLEAR     = 2.0     # extra room per slot, so spools drop in and lift out easily
 FIN_T     = 6.0     # middle fin thickness (end fins are half this)
 FIN_H     = 80.0    # fin height
 FIN_R     = 42.0    # radius of the fin's top corners
