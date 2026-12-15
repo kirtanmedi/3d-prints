@@ -19,12 +19,12 @@ Front view (looking along the row):          Side view (row runs left to right):
    |_________/      \_________|
 
 The spool sits on both rails at 4 points (2 flanges x 2 rails), and the fins keep
-it from tipping sideways. 10 spools = 5 two-slot modules, about 86 cm long in one
+it from tipping sideways. 10 spools = 5 two-slot modules, about 80 cm long in one
 row, or two rows of 5.
 
-Inland lists its 1 kg spools at about 224 x 71 mm with a 50.8 mm hub. Some listings
-give a wider spool, so SPOOL_W defaults to 75. Measure a spool across its flanges.
-If it is wider, raise SPOOL_W. Print the 1-slot module first to check the fit. It
+Inland lists its 1 kg spools at about 224 x 71 mm with a 50.8 mm hub, but the
+spools here measure 2.7 in (68.6 mm) across the flanges, so SPOOL_W is set to that.
+For a different brand, measure a spool across its flanges and change SPOOL_W. Print the 1-slot module first to check the fit. It
 also works as a normal part of the row if you need an odd number of slots.
 
 Writes to stl-files/filament-rack/:
@@ -44,7 +44,7 @@ from manifold3d import CrossSection, Manifold
 
 # ---------------- parameters (mm) ----------------
 # x runs along the row (the spool axis), y across, z up.
-SPOOL_W   = 75.0    # spool width across the flanges (Inland lists ~71)
+SPOOL_W   = 68.6    # spool width across the flanges (measured: 2.7 in)
 SPOOL_D   = 224.0   # spool diameter, only used for the clearance check
 CLEAR     = 5.0     # extra room per slot, so spools drop in and lift out easily
 FIN_T     = 6.0     # middle fin thickness (end fins are half this)
