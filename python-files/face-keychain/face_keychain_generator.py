@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 r"""
-Two-color portrait keychain made from a selfie.
+Two-color portrait keychain made from a photo.
 
 A flat plate in the shape of the head (face, ears, hair and neck) prints in the
 first color. On top of it, the dark parts of the face stand up LINE_H mm and
-print in the second color: the hair, the glasses, the eyes, the nose, the
+print in the second color: the hair, any glasses, the eyes, the nose, the
 mouth, the jaw line, and an outline around the edge like a sticker. Swap
 filament (pause) at PLATE_H mm, and the face comes out drawn in black on a
 light plate. A tab at the top takes a key ring.
@@ -33,7 +33,7 @@ How it's built from the photo (each person's photo settings are in PEOPLE):
 Everything is in photo pixels until it's scaled to HEAD_H mm tall.
 
 Usage (person is a name in PEOPLE; the photo must be the one its settings were traced from):
-  python3 face_keychain_generator.py kirtan path/to/photo.png             # keychain
+  python3 face_keychain_generator.py miguel path/to/photo.png             # keychain
   python3 face_keychain_generator.py --large miguel path/to/photo.png     # large version
 
 Writes to stl-files/face-keychain/:
@@ -90,12 +90,6 @@ FACE_IN   = 12      # features closer than this to the face edge are ignored (px
 #              and the bridge and arm as lines
 #   MOUTH      line between the lips, if the photo is too soft to pick it up
 PEOPLE = {
-    "kirtan": dict(
-        NECK_CUT=1215, FACE_PT=(430, 1000), HAIR_PT=(450, 520), HAIR_MAXY=820, DARK=70,
-        LENS_L=((291, 772), (86, 83)), LENS_R=((551, 781), (97, 87)),
-        BRIDGE=[(372, 722), (415, 716), (458, 724)], TEMPLE=[(646, 745), (692, 752)],
-        MOUTH=[(300, 948), (350, 962), (415, 970), (475, 968), (530, 955)],
-    ),
     "miguel": dict(
         NECK_CUT=659, FACE_PT=(330, 430), DARK=95,
         HEAD=[(230, 45), (270, 38), (320, 40), (360, 52), (395, 70), (425, 95), (450, 120),
