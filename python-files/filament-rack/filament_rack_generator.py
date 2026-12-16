@@ -2,8 +2,8 @@
 r"""
 Modular desk / shelf rack for 1 kg filament spools (sized for Inland 1 kg spools).
 
-Spools stand upright on two rounded rails, side by side, and an arched fin separates
-each one from the next. Each module holds SLOTS spools. The end fins are half
+Spools stand upright on two rounded rails, side by side, and a low flat wall separates
+each one from the next, so they can't slide or tip. Each module holds SLOTS spools. The end fins are half
 thickness, so modules butt together end to end into one continuous row with even
 spacing. Push a short piece of 1.75 mm filament into the holes in the rail ends
 to pin neighbouring modules together.
@@ -48,9 +48,9 @@ SPOOL_W   = 68.6    # spool width across the flanges (measured: 2.7 in)
 SPOOL_D   = 224.0   # spool diameter, only used for the clearance check
 CLEAR     = 2.0     # extra room per slot, so spools drop in and lift out easily
 FIN_T     = 6.0     # middle fin thickness (end fins are half this)
-FIN_H     = 80.0    # fin height
-FIN_R     = 42.0    # radius of the fin's top corners
-FRAME     = 9.0     # width of the fin's frame around its window
+FIN_H     = 30.0    # wall height: just enough to keep the spools from shifting
+FIN_R     = 4.0     # radius of the wall's top corners
+FRAME     = 9.0     # width of the fin's frame around its window (taller fins only)
 RAIL_Y    = 55.0    # rail centre distance from the middle (rails are 2*RAIL_Y apart)
 RAIL_W    = 10.0    # rail width
 RAIL_H    = 22.0    # rail top height
@@ -103,13 +103,17 @@ def yz_prism(cs, x0, x1):
 
 
 def fin_core(x0, x1):
-    """Arched fin with a window, shrunk by E_EDGE (it is grown back at the end)."""
+    """Arched fin, shrunk by E_EDGE (it is grown back at the end). Fins tall enough
+    for one get a window in the middle; low fins stay solid."""
     outer = fillet([(-Y_OUT, 0, 0), (Y_OUT, 0, 0),
                     (Y_OUT, FIN_H, FIN_R), (-Y_OUT, FIN_H, FIN_R)])
+    cs = CrossSection([outer])
     yi = Y_OUT - FRAME
-    win = fillet([(-yi, RAIL_H + 4, 4), (yi, RAIL_H + 4, 4),
-                  (yi, FIN_H - FRAME, FIN_R - FRAME), (-yi, FIN_H - FRAME, FIN_R - FRAME)])
-    cs = (CrossSection([outer]) - CrossSection([win])).offset(-e)
+    if FIN_H - FRAME - (RAIL_H + 4) >= 20:
+        win = fillet([(-yi, RAIL_H + 4, 4), (yi, RAIL_H + 4, 4),
+                      (yi, FIN_H - FRAME, FIN_R - FRAME), (-yi, FIN_H - FRAME, FIN_R - FRAME)])
+        cs = cs - CrossSection([win])
+    cs = cs.offset(-e)
     return yz_prism(cs, x0 + e, x1 - e)
 
 
