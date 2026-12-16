@@ -28,7 +28,7 @@ Each script writes its STLs to the matching `stl-files/<item>/` folder.
 | [`hair-dryer-wall-mount`](stl-files/hair-dryer-wall-mount) | Wall cradle for a hair dryer, mounted with adhesive strips. | `hair_dryer_wall_mount.stl`, fit test |
 | [`macbook-camera-clip`](stl-files/macbook-camera-clip) | Clip-on camera cover for the 16" MacBook Pro (notch models). **Remove before closing the lid.** | 4.5, 5.0 and 5.5 mm lid sizes |
 | [`mx-keys-stand`](stl-files/mx-keys-stand) | Pair of low-angle (+4°) risers for the Logitech MX Keys. | `mx_keys_stand.stl` |
-| [`rubiks-cube-mountain-stand`](stl-files/rubiks-cube-mountain-stand) | Small low-poly mountains (`53 × 42 mm` original and `51.3 × 45.0 × 36.6 mm` compact `<1`-cubie cradle variant) for a desk; a Rubik's cube balances on its corner on the summit. | `rubiks_cube_mountain_stand.stl`, `mountain_cube.stl` |
+| [`rubiks-cube-mountain-stand`](stl-files/rubiks-cube-mountain-stand) | Small low-poly mountains (`53 × 42 mm` original and `51.3 × 45.0 × 36.6 mm` compact `<1`-cubie cradle variant) for a desk; a Rubik's cube balances on its corner on the summit. Also a double version: a three-peak range whose two back peaks each hold a cube, with a pointed peak in front. | `rubiks_cube_mountain_stand.stl`, `mountain_cube.stl`, `rubiks_cube_double_mountain_stand.stl` |
 | [`whoop-charger-dock`](stl-files/whoop-charger-dock) | Desk-edge clip with an angled rail that the WHOOP 5.0 / MG charger puck slides onto while it charges. | dock, rail fit test, clip fit test |
 | [`zyn-dispenser`](stl-files/zyn-dispenser) | Round tube that dispenses Zyn cans from the bottom, with a viewing slot. The dispenser was made elsewhere; the script makes its slip-on lid. | `zyn_dispenser.stl`, `zyn_dispenser_lid.stl`, lid fit test |
 
