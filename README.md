@@ -25,7 +25,7 @@ Each script writes its STLs to the matching `stl-files/<item>/` folder.
 | [`cfa-sauce-dispenser`](stl-files/cfa-sauce-dispenser) | Tower that holds 6 Chick-fil-A sauce cups and hands them out one at a time. A ramp slides the bottom cup forward so it sticks out, ready to grab. | `cfa_sauce_dispenser.stl`, `cfa_sauce_dispenser_lid.stl`, fit test |
 | [`couch-cup-holder`](stl-files/couch-cup-holder) | Saddle that sits over a couch armrest with a ring for a 12 oz can. | `couch_cup_holder.stl`, fit test |
 | [`face-keychain`](stl-files/face-keychain) | Two-color portrait made from a photo: a head-shaped plate with the hair, eyes, brows and other dark features raised on top. Swap filament partway up. Keychain (50 mm) and large, more detailed (100 mm) sizes. | `miguel_face_portrait.stl`, plus plate and lines files for printing each color separately |
-| [`filament-rack`](stl-files/filament-rack) | Modular rack for 1 kg filament spools; modules butt together into one row. | 1-slot and 2-slot modules |
+| [`filament-rack`](stl-files/filament-rack) | Modular rack for 1 kg filament spools; modules butt together into one row. A two-piece tray holds 4 slots' worth in line. | 1-slot and 2-slot modules, `filament_rack_tray_half.stl` (print 2) |
 | [`hair-dryer-wall-mount`](stl-files/hair-dryer-wall-mount) | Wall cradle for a hair dryer, mounted with adhesive strips. | `hair_dryer_wall_mount.stl`, fit test |
 | [`macbook-camera-clip`](stl-files/macbook-camera-clip) | Clip-on camera cover for the 16" MacBook Pro (notch models). **Remove before closing the lid.** | 4.5, 5.0 and 5.5 mm lid sizes |
 | [`mx-keys-stand`](stl-files/mx-keys-stand) | Pair of low-angle (+4°) risers for the Logitech MX Keys. | `mx_keys_stand.stl` |
@@ -42,6 +42,7 @@ These were made elsewhere and have no generator script here.
 | [`headset-stand-batman`](stl-files/headset-stand-batman) | `headset_stand_batman.stl` |
 | [`headset-stand-deadpool`](stl-files/headset-stand-deadpool) | `headset_stand_deadpool.stl`, `headset_stand_deadpool_solid.stl`, plus a `.3mf` |
 | [`headset-stand-iron-man`](stl-files/headset-stand-iron-man) | `headset_stand_iron_man.stl` |
+| [`body-models`](stl-files/body-models) | `kirtan_body_left.stl`, `kirtan_body_middle.stl`, `kirtan_body_right.stl`, `miguel_body_model.stl` |
 | [`duck`](stl-files/duck) | `duck.stl` |
 | [`mini-angled-stand`](stl-files/mini-angled-stand) | `mini_angled_stand.stl` |
 | [`name-tag`](stl-files/name-tag) | `name_tag.stl`, `name_tag_keychain.stl` |
@@ -50,7 +51,7 @@ These were made elsewhere and have no generator script here.
 | [`printer-test`](stl-files/printer-test) | `all_in_one_printer_test.stl` |
 | [`venezuela`](stl-files/venezuela) | `venezuela_bottom.stl`, `venezuela_middle.stl`, `venezuela_top.stl` (three pieces) |
 
-The headset stand STLs are large (73–95 MB each).
+The headset stand STLs are large (73–95 MB each), and the body models are 7–24 MB each.
 
 ## Regenerating a model
 

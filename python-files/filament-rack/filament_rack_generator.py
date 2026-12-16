@@ -27,9 +27,24 @@ spools here measure 2.7 in (68.6 mm) across the flanges, so SPOOL_W is set to th
 For a different brand, measure a spool across its flanges and change SPOOL_W. Print the 1-slot module first to check the fit. It
 also works as a normal part of the row if you need an odd number of slots.
 
+Tray: a low-walled tray that holds TRAY_SLOTS slots' worth of modules in one row
+(4 one-slot modules, or 2 two-slot ones), so they stay lined up without pins.
+Four slots is about 31 cm long, too long for a 220 mm bed, so the tray prints in
+two identical halves that lock together with dovetails: print the half twice,
+turn one around, and drop it onto the other. The floor is a ladder (strips under
+the rails and bars under the fins, where the modules stand), not a solid sheet.
+
+    Top view of the tray (two halves):
+     ______________________ ______________________
+    | ==================== | ==================== |  <- strip under a rail
+    | |        |        |  |  |        |        | |  <- bars under the fins
+    | ==================<> | <>================== |  <- dovetails at the seam
+    |______________________|______________________|
+
 Writes to stl-files/filament-rack/:
   filament_rack_module_2x.stl   two-slot module (print 5 for 10 spools)
   filament_rack_module_1x.stl   one-slot module (fit test, or for odd counts)
+  filament_rack_tray_half.stl   half of the 4-slot tray (print 2)
 
 Prints upright as modelled, flat bottom down, no supports. PLA is fine.
 
@@ -40,7 +55,7 @@ import os
 import struct
 
 import numpy as np
-from manifold3d import CrossSection, Manifold
+from manifold3d import CrossSection, JoinType, Manifold
 
 # ---------------- parameters (mm) ----------------
 # x runs along the row (the spool axis), y across, z up.
@@ -57,6 +72,18 @@ RAIL_H    = 22.0    # rail top height
 PIN_D     = 2.1     # holes for 1.75 mm filament pins between modules
 PIN_DEPTH = 10.0
 E_EDGE    = 1.2     # edge rounding
+TRAY_SLOTS = 4      # slots the tray holds in one row (even: it's made in two halves)
+TRAY_CLEAR = 0.5    # gap around the row of modules in the tray, on each side
+TRAY_FLOOR = 3.0    # floor thickness
+TRAY_LIP  = 5.0     # wall height above the floor
+TRAY_WALL = 2.4     # wall thickness
+TRAY_STRIP = 16.0   # width of the floor strips under the rails, from the wall in
+TRAY_BAR  = 10.0    # width of the floor bars under the fins
+DOVE_Y    = 52.0    # dovetails sit this far from the middle (in the rail strips)
+DOVE_NECK = 5.0     # dovetail width at the seam
+DOVE_WIDE = 11.0    # dovetail width at its end
+DOVE_LEN  = 8.0     # how far a dovetail reaches into the other half
+DOVE_CLEAR = 0.15   # gap around the dovetails
 OUT_DIR   = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                        "..", "..", "stl-files", "filament-rack"))
 SEG = 48
@@ -152,6 +179,60 @@ def build_module(slots):
     return m - pin_holes(length)
 
 
+def rounded_rect(x0, x1, y0, y1, r):
+    return CrossSection.square([x1 - x0 - 2 * r, y1 - y0 - 2 * r]).translate(
+        [x0 + r, y0 + r]).offset(r, JoinType.Round, 2.0, SEG)
+
+
+def tray_full():
+    """The whole tray, in one piece (it's split into halves after)."""
+    c = TRAY_CLEAR
+    length = TRAY_SLOTS * P
+    pocket = rounded_rect(-c, length + c, -Y_OUT - c, Y_OUT + c, 1.5)
+    outer = pocket.offset(TRAY_WALL, JoinType.Round, 2.0, SEG)
+    # floor: strips under the rails and bars under the fins
+    big = 10 * length
+    floor = CrossSection()
+    for sgn in (1, -1):
+        y_in = Y_OUT + c - TRAY_STRIP
+        floor += CrossSection.square([big, big]).translate([-big / 2, y_in if sgn > 0 else -big - y_in])
+    for k in range(TRAY_SLOTS + 1):
+        floor += CrossSection.square([TRAY_BAR, big]).translate([k * P - TRAY_BAR / 2, -big / 2])
+    floor = (floor ^ outer).offset(-1.0, JoinType.Round, 2.0, SEG).offset(1.0, JoinType.Round, 2.0, SEG)
+    floor = floor + (outer - pocket)
+    tray = floor.extrude(TRAY_FLOOR)
+    # walls, with a rounded top edge and a lead-in on the inside
+    h, r, lead = TRAY_FLOOR + TRAY_LIP, 1.0, 0.6
+    steps = 8
+    cuts = sorted({TRAY_FLOOR, h} | {h - r * k / steps for k in range(steps + 1)})
+    for z0, z1 in zip(cuts, cuts[1:]):
+        zm = (z0 + z1) / 2
+        out_in = r - math.sqrt(max(r * r - (zm - (h - r)) ** 2, 0)) if zm > h - r else 0.0
+        in_out = (zm - (h - lead)) if zm > h - lead else 0.0
+        ring = outer.offset(-out_in, JoinType.Round, 2.0, SEG) - pocket.offset(in_out, JoinType.Round, 2.0, SEG)
+        tray += ring.extrude(z1 - z0).translate([0, 0, z0])
+    return tray
+
+
+def dovetail(x_seam, y, direction):
+    """Dovetail outline: neck at the seam, widening as it goes in direction (+1 / -1)."""
+    d = direction
+    return CrossSection([[(x_seam - d * 0.01, y - DOVE_NECK / 2), (x_seam + d * DOVE_LEN, y - DOVE_WIDE / 2),
+                          (x_seam + d * DOVE_LEN, y + DOVE_WIDE / 2), (x_seam - d * 0.01, y + DOVE_NECK / 2)][::d]])
+
+
+def build_tray_half():
+    """Left half of the tray. The right half is the same part turned 180 degrees:
+    its male dovetail (on +y) lands in this half's socket (on -y)."""
+    seam = TRAY_SLOTS // 2 * P
+    big = 1000.0
+    keep = Manifold.cube([big, big, 50]).translate([seam - big, -big / 2, -1])
+    half = tray_full() ^ keep
+    male = dovetail(seam, DOVE_Y, 1).extrude(TRAY_FLOOR)
+    socket = dovetail(seam, -DOVE_Y, -1).offset(DOVE_CLEAR, JoinType.Miter).extrude(TRAY_FLOOR + 2).translate([0, 0, -1])
+    return (half + male) - socket, seam
+
+
 def clearance_check():
     """How far the spool's lowest point is above the bed, resting on the rails."""
     rs, rr = SPOOL_D / 2, RAIL_W / 2
@@ -188,3 +269,6 @@ if __name__ == "__main__":
         part = build_module(slots)
         write_stl(os.path.join(OUT_DIR, name), part, "Filament spool rack module")
         report(name, part)
+    half, _ = build_tray_half()
+    write_stl(os.path.join(OUT_DIR, "filament_rack_tray_half.stl"), half, "Filament rack tray half")
+    report("filament_rack_tray_half.stl (print 2)", half)
