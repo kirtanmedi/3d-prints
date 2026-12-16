@@ -24,6 +24,7 @@ Each script writes its STLs to the matching `stl-files/<item>/` folder.
 | [`apple-tv-remote-holder`](stl-files/apple-tv-remote-holder) | Hidden channel that sticks under a coffee table; the Siri Remote (2021+) slides in and out like a drawer. | `apple_tv_remote_holder.stl` |
 | [`cfa-sauce-dispenser`](stl-files/cfa-sauce-dispenser) | Tower that holds 6 Chick-fil-A sauce cups and hands them out one at a time. A ramp slides the bottom cup forward so it sticks out, ready to grab. | `cfa_sauce_dispenser.stl`, `cfa_sauce_dispenser_lid.stl`, fit test |
 | [`couch-cup-holder`](stl-files/couch-cup-holder) | Saddle that sits over a couch armrest with a ring for a 12 oz can. | `couch_cup_holder.stl`, fit test |
+| [`face-keychain`](stl-files/face-keychain) | Two-color portrait made from a photo: a head-shaped plate with the hair, eyes, brows and other dark features raised on top. Swap filament partway up. Keychain (50 mm) and large, more detailed (100 mm) sizes. | `miguel_face_portrait.stl`, plus plate and lines files for printing each color separately |
 | [`filament-rack`](stl-files/filament-rack) | Modular rack for 1 kg filament spools; modules butt together into one row. | 1-slot and 2-slot modules |
 | [`hair-dryer-wall-mount`](stl-files/hair-dryer-wall-mount) | Wall cradle for a hair dryer, mounted with adhesive strips. | `hair_dryer_wall_mount.stl`, fit test |
 | [`macbook-camera-clip`](stl-files/macbook-camera-clip) | Clip-on camera cover for the 16" MacBook Pro (notch models). **Remove before closing the lid.** | 4.5, 5.0 and 5.5 mm lid sizes |

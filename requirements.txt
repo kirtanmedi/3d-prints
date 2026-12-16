@@ -1,2 +1,4 @@
 manifold3d
 numpy
+pillow
+contourpy
