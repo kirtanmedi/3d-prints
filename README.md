@@ -47,6 +47,7 @@ These were made elsewhere and have no generator script here.
 | [`plane-stand`](stl-files/plane-stand) | `plane_stand.stl` |
 | [`print-bed-scraper`](stl-files/print-bed-scraper) | `print_bed_scraper.stl` |
 | [`printer-test`](stl-files/printer-test) | `all_in_one_printer_test.stl` |
+| [`venezuela`](stl-files/venezuela) | `venezuela_bottom.stl`, `venezuela_middle.stl`, `venezuela_top.stl` (three pieces) |
 
 The headset stand STLs are large (73–95 MB each).
 
