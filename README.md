@@ -14,6 +14,8 @@ get a new STL.
 ```
 
 Each script writes its STLs to the matching `stl-files/<item>/` folder.
+Keep only `.stl` files there. Add new models and printing notes to this
+README. Keep preview images temporary and local.
 
 ## Models
 
@@ -21,15 +23,22 @@ Each script writes its STLs to the matching `stl-files/<item>/` folder.
 
 | Item | What it is | Files |
 |---|---|---|
+| [Apple Watch Duo](stl-files/apple-watch-duo) | Left Apple Watch charging cuff, right regular watch cuff and a shared tray. [Fit and assembly](#apple-watch-duo) | [Stand](stl-files/apple-watch-duo/apple_watch_duo.stl), [charger test](stl-files/apple-watch-duo/apple_watch_duo_fit_test.stl) |
 | [`apple-tv-remote-holder`](stl-files/apple-tv-remote-holder) | Hidden channel that sticks under a coffee table; the Siri Remote (2021+) slides in and out like a drawer. | `apple_tv_remote_holder.stl` |
 | [`cfa-sauce-dispenser`](stl-files/cfa-sauce-dispenser) | Tower that holds 6 Chick-fil-A sauce cups and hands them out one at a time. A ramp slides the bottom cup forward so it sticks out, ready to grab. | `cfa_sauce_dispenser.stl`, `cfa_sauce_dispenser_lid.stl`, fit test |
 | [`couch-cup-holder`](stl-files/couch-cup-holder) | Saddle that sits over a couch armrest with a ring for a 12 oz can. | `couch_cup_holder.stl`, fit test |
+| [Desk hat hook](stl-files/desk-hat-hook) | Slide-on hat holder with a rounded knob for a 30 mm tabletop. [Fit and printing](#desk-hat-hook) | [Knob](stl-files/desk-hat-hook/desk_hat_hook.stl), [fit test](stl-files/desk-hat-hook/desk_hat_hook_fit_test.stl) |
 | [`face-keychain`](stl-files/face-keychain) | Two-color portrait made from a photo: a head-shaped plate with the hair, eyes, brows and other dark features raised on top. Swap filament partway up. Keychain (50 mm) and large, more detailed (100 mm) sizes. | `miguel_face_portrait.stl`, plus plate and lines files for printing each color separately |
 | [`filament-rack`](stl-files/filament-rack) | Modular rack for 1 kg filament spools; modules butt together into one row. A two-piece tray holds 4 slots' worth in line. | 1-slot and 2-slot modules, `filament_rack_tray_half.stl` (print 2) |
+| [`frog-color-test`](stl-files/frog-color-test) | Pixel frog, 30 × 24 × 2 mm. Print flat without supports at 0.20 mm including the first layer. Print layers 1–6 in black, pause before layer 7 and switch to green for layers 7–10. | `frog_color_test.stl`, [X2D AMS project](3mf-files/frog-color-test/frog_color_test.3mf) with automatic color change instead of a manual pause |
 | [`hair-dryer-wall-mount`](stl-files/hair-dryer-wall-mount) | Wall cradle for a hair dryer, mounted with adhesive strips. | `hair_dryer_wall_mount.stl`, fit test |
 | [`macbook-camera-clip`](stl-files/macbook-camera-clip) | Clip-on camera cover for the 16" MacBook Pro (notch models). **Remove before closing the lid.** | 4.5, 5.0 and 5.5 mm lid sizes |
 | [`mx-keys-stand`](stl-files/mx-keys-stand) | Pair of low-angle (+4°) risers for the Logitech MX Keys. | `mx_keys_stand.stl` |
 | [`rubiks-cube-mountain-stand`](stl-files/rubiks-cube-mountain-stand) | Small low-poly mountains (`53 × 42 mm` original and `51.3 × 45.0 × 36.6 mm` compact `<1`-cubie cradle variant) for a desk; a Rubik's cube balances on its corner on the summit. Also a double version: a three-peak range whose two back peaks each hold a cube, with a pointed peak in front. | `rubiks_cube_mountain_stand.stl`, `mountain_cube.stl`, `rubiks_cube_double_mountain_stand.stl` |
+| [`tiny-dust-scoop`](stl-files/tiny-dust-scoop) | Mini dustpan with a short handle (67 × 18 mm). The front edge thins to a 0.4 mm lip that slides under dust on a flat surface. Prints flat, no supports. | `tiny_dust_scoop.stl` |
+| [`salt-spoon`](stl-files/salt-spoon) | The original (60 × 14.8 × 5 mm) holds 0.31 mL (1/16 tsp) level. The small spoon (50 × 11.8 × 4.6 mm) holds half as much, about 0.155 mL (1/32 tsp). Print either at 100% scale, bowl up, with 0.2 mm layers, three walls and supports off. For kitchen use, check that the finished print is suitable for food contact. | [Original](stl-files/salt-spoon/salt_spoon.stl), [small](stl-files/salt-spoon/salt_spoon_small.stl) |
+| [`watch-stand`](stl-files/watch-stand) | T-bar stand for two watches (44–46 mm lug-to-lug): a bar on a single post over a base with two trays. The bar prints separately and plugs onto the post. Change filament at the top of the base for a two-tone look. | `watch_stand_base.stl`, `watch_stand_bar.stl`, fit test |
+| [`watch-stand-codex`](stl-files/watch-stand-codex) | Duet holds two watches on removable 148 mm cuffs tilted 36° above a shallow tray. Sized for a 6 in wrist and 44–46 mm lug-to-lug cases. [Fit and assembly](#duet-watch-stand) | [Stand](stl-files/watch-stand-codex/watch_stand_codex.stl), [fit test](stl-files/watch-stand-codex/watch_stand_codex_fit_test.stl) |
 | [`whoop-charger-dock`](stl-files/whoop-charger-dock) | Desk-edge clip with an angled rail that the WHOOP 5.0 / MG charger puck slides onto while it charges. | dock, rail fit test, clip fit test |
 | [`zyn-dispenser`](stl-files/zyn-dispenser) | Round tube that dispenses Zyn cans from the bottom, with a viewing slot. The dispenser was made elsewhere; the script makes its slip-on lid. | `zyn_dispenser.stl`, `zyn_dispenser_lid.stl`, lid fit test |
 
@@ -39,10 +48,12 @@ These were made elsewhere and have no generator script here.
 
 | Item | Files |
 |---|---|
+| [Tray](stl-files/tray) | [`tray.stl`](stl-files/tray/tray.stl), [`tray_2.stl`](stl-files/tray/tray_2.stl) |
+| [Vases](stl-files/vase) | [`low_poly_vase.stl`](stl-files/vase/low_poly_vase.stl), [`vase.stl`](stl-files/vase/vase.stl), [`strata.stl`](stl-files/vase/strata.stl), [`apexis_vase.stl`](stl-files/vase/apexis_vase.stl), [`apexis_vase.3mf`](3mf-files/vase/apexis_vase.3mf) |
 | [`headset-stand-batman`](stl-files/headset-stand-batman) | `headset_stand_batman.stl` |
 | [`headset-stand-deadpool`](stl-files/headset-stand-deadpool) | `headset_stand_deadpool.stl`, `headset_stand_deadpool_solid.stl`, plus a `.3mf` |
 | [`headset-stand-iron-man`](stl-files/headset-stand-iron-man) | `headset_stand_iron_man.stl` |
-| [`body-models`](stl-files/body-models) | `kirtan_body_left.stl`, `kirtan_body_middle.stl`, `kirtan_body_right.stl`, `miguel_body_model.stl` |
+| [`body-models`](stl-files/body-models) | `kirtan_body_left.stl`, `kirtan_body_middle.stl`, `kirtan_body_right.stl`, `miguel_body_left.stl`, `miguel_body_middle.stl`, `miguel_body_right.stl`, plus `miguel_body_model.stl` with all three in one file |
 | [`duck`](stl-files/duck) | `duck.stl` |
 | [`mini-angled-stand`](stl-files/mini-angled-stand) | `mini_angled_stand.stl` |
 | [`name-tag`](stl-files/name-tag) | `name_tag.stl`, `name_tag_keychain.stl` |
@@ -75,3 +86,58 @@ what to change if the fit is off.
   the part that fits against your furniture or device, so you can check the fit
   before printing the whole thing.
 - PLA or PETG with 3–4 walls works for everything here.
+
+### Desk hat hook
+
+Print the narrow clip first. Use PETG, 0.20 mm layers, four walls and 20%
+infill at 100% scale. Both files lie on their sides for strength and need
+no supports. Choose a straight edge with 40 mm of space underneath and
+clear of the frame. Smooth any rough spots before sliding it onto the desk
+with the grip bump underneath. Stop if it binds. The full 26 mm clip is
+stiffer than the 9 mm test. The default grip gap is 29.65 mm. Adjust DESK
+to the measured thickness or reduce GRIP in the [generator](python-files/desk-hat-hook/desk_hat_hook_generator.py)
+if tight. Slip the rear opening of the cap over the 26 mm button and rest
+the strap on the 16 mm neck behind it. The short flat on the button prints
+on the bed and faces sideways when installed.
+
+### Apple Watch Duo
+
+The 148 × 82 mm base takes two removable arms. Facing the tray, the Apple
+Watch goes on the left. Both cuffs have a nominal 148 mm loop for a 6 inch
+wrist. The regular watch slides on from the right.
+
+1. Print the charger test as oriented at 100% scale. The pocket is 29 mm
+   across and 5.6 mm deep with a 7 mm cord slot. Try the puck face up with
+   the cable in the slot. Its charging face should sit slightly proud and
+   the watch should charge without rocking. Check before printing the stand.
+   The [generator](python-files/apple-watch-duo/apple_watch_duo_generator.py)
+   uses the Duet generator alongside it. Adjust PUCK_D, DEPTH or SLOT for
+   your charger. For the wrist and foot fit, use the Duet test below.
+2. Print the full STL as laid out, with the three pieces flat. Use PETG,
+   0.20 mm layers, four walls, 15–20% infill and no supports. Keep the
+   charger arm on its side so the pointed end of the pocket prints last.
+3. Seat the feet with both cuffs extending outwards. Set the puck into the
+   left recess with the cable exiting toward the center. Route the cable
+   back between the arms, leaving slack. Slide the Apple Watch on from the
+   left or fasten the strap around the cuff.
+
+### Duet watch stand
+
+The assembled stand measures **148 × 82 × 90 mm**. Each watch slides on
+from its own side. With a 44–46 mm case, the modeled distance around the
+cuff and case is 149.4–150.2 mm. The clasp and case back affect the fit.
+
+1. Print the [fit test](stl-files/watch-stand-codex/watch_stand_codex_fit_test.stl)
+   at 100% scale. Slide the thin cuff into a fastened watch with the dip
+   against the case back and the gap underneath. The full cuff is stiffer,
+   so the test piece should need little squeezing. Check that the sample
+   foot seats in the socket with light hand pressure.
+2. If needed, adjust `LOOP` in the [generator](python-files/watch-stand-codex/watch_stand_generator.py)
+   in 2 mm steps. Increase it if the watch slips or decrease it if the watch
+   binds. Use `PLAY` to adjust the socket clearance. Regenerate and retest.
+3. Print the [stand](stl-files/watch-stand-codex/watch_stand_codex.stl) once
+   as oriented. The three pieces occupy 148 × 176 mm on the bed. Start with
+   PETG, 0.2 mm layers, four walls, 15–20% infill and supports off.
+4. Face the tray toward you with both cuffs pointing outward. Press the feet
+   into the sockets until the shoulders sit flat. Smooth any rough seams
+   before sliding the watches on.
